@@ -1,112 +1,60 @@
-# Day 4 – Tools, Structured Output and Google Sheets
+# Agentic AI – Day 4: Giving AI Agents Tools
 
-## Project: Foodie's Hub AI Agent
+## Overview
 
-### Overview
-Foodie's Hub is a South Indian restaurant. In Day 4 of the DriveReady AI Agents initiative, a tool-enabled AI agent was developed using LangChain and Groq.
+Day 4 focuses on making AI agents more useful by allowing them to interact with external functions and perform tasks using tools.
 
-The agent can answer menu questions, check menu availability, collect takeaway order details, validate customer orders, calculate totals, and save valid orders to Google Sheets.
+Instead of only generating text responses, an AI agent can understand a user's request, select the appropriate tool, execute it, and use the result to respond.
 
-### Technologies Used
-- Python
-- Google Colab
-- LangChain
-- LangChain Groq
-- Groq LLM – `openai/gpt-oss-20b`
-- Pydantic
-- Google Sheets
-- gspread
+## Topics Covered
 
-### Restaurant Menu
+### 1. Tools in AI Agents
+- Understanding what tools are and why agents need them.
+- Converting normal Python functions into AI tools.
+- Using the `@tool` decorator.
+- Understanding tool names, descriptions, parameters, and return values.
+- Allowing an AI agent to decide when to call a tool.
 
-| Menu Item | Price |
-|---|---:|
-| Chicken Biryani | ₹220 |
-| Veg Biryani | ₹160 |
-| Paneer Butter Masala | ₹180 |
-| Fried Rice | ₹140 |
-| Butter Naan | ₹40 |
+### 2. Pydantic and BaseModel
+- Introduction to Pydantic.
+- Understanding `BaseModel`.
+- Defining structured data using Python classes.
+- Validating user inputs.
+- Using fields and data types to maintain structured information.
 
-### Features Implemented
+### 3. Structured Order Data
+- Extracting order details from customer messages.
+- Organizing information into structured fields.
+- Validating order details using Pydantic.
+- Working with customer name, product, quantity, date, and other order details.
 
-1. **Menu Price Tool (`get_price`)**
-   - Retrieves the price of a menu item.
+### 4. Google Sheets Integration
+- Connecting AI agent workflows with Google Sheets.
+- Using tools to store order information.
+- Understanding how agents can interact with external services.
 
-2. **Menu Availability Tool (`is_available`)**
-   - Checks whether an item exists on the restaurant menu.
-   - Does not check real-time kitchen stock.
+## Workflow
 
-3. **Structured Order Validation**
-   - Implemented using Pydantic.
-   - Validates customer name, menu item, quantity, and pickup date.
-   - Rejects invalid menu items and non-positive quantities.
+1. User sends a message.
+2. The LLM understands the user's request.
+3. The agent selects the appropriate tool.
+4. The tool executes its Python function.
+5. The result is returned to the agent.
+6. The agent generates a response using the tool result.
 
-4. **Order Logging Tool (`log_order`)**
-   - Validates customer order details.
-   - Calculates the total bill.
-   - Saves valid orders to Google Sheets.
+## Key Learnings
 
-5. **AI Agent**
-   - Built using LangChain `create_agent()`.
-   - Selects appropriate tools based on customer requests.
-   - Handles missing order details through follow-up questions.
-   - Supports English and Telugu conversations.
+- An AI agent can do more than generate text.
+- Tools allow agents to perform real-world operations.
+- The `@tool` decorator makes Python functions available to an agent.
+- Tool descriptions help the LLM understand when to use each tool.
+- Pydantic helps validate and organize structured data.
+- Google Sheets can be used as an external place to store information.
 
-6. **Google Sheets Integration**
-   - Stores customer name, item, quantity, pickup date, and total amount.
+## Conclusion
 
-### Testing and Results
+Day 4 helped me understand how to move from a basic LLM chatbot to a tool-using AI agent. I learned how Python functions can become tools, how Pydantic validates structured data, and how agents can interact with external services such as Google Sheets.
 
-The following scenarios were tested successfully:
+**Next Step:** Explore more advanced agent workflows using LangGraph.
 
-- Individual menu price lookup.
-- Menu availability checking.
-- Complete menu listing.
-- Multiple questions in one message.
-- Valid takeaway order placement.
-- Missing customer details.
-- Invalid quantity validation.
-- Invalid menu item validation.
-- Telugu language support.
-- Google Sheets order recording.
-- Tool execution trace inspection.
-- Poorly described tool experiment.
-
-### Sample Order
-
-| Field | Value |
-|---|---|
-| Customer Name | Rahul |
-| Item | Veg Biryani |
-| Quantity | 2 |
-| Pickup Date | 2026-11-29 |
-| Total | ₹320 |
-
-### Project Structure
-
-```text
-Day-4/
-├── task.ipynb
-├── business_facts.txt
-└── README.md
-```
-
-### How to Run
-
-1. Open `task.ipynb` in Google Colab.
-2. Install the required Python packages.
-3. Add your Groq API key to Google Colab Secrets as `GROQ_API_KEY`.
-4. Authenticate your Google account for Sheets access.
-5. Execute the notebook cells sequentially.
-6. Test the AI agent using customer questions and takeaway orders.
-
-### Important Notes
-- Foodie's Hub supports takeaway pickup only.
-- Only the five listed menu items are confirmed.
-- Real-time kitchen stock information is not available.
-- Opening hours and payment methods have not been specified.
-- API keys and credentials must not be committed to GitHub.
-
-### Conclusion
-
-Successfully developed a tool-enabled restaurant AI agent using LangChain, Groq, Pydantic, and Google Sheets. The project demonstrates function calling, structured data validation, automated order processing, and execution trace analysis.
+#AgenticAI #Python #LangChain #AItools #Pydantic #GoogleSheets #LearningJourney
