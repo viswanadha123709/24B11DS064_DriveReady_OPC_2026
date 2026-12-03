@@ -1,158 +1,80 @@
-# Day 5 – Memory and RAG: Foodie's Hub AI Agent
+# Agentic AI – Day 5: ChromaDB, RAG & Agent Memory
 
-## Project Overview
+## Overview
 
-This project extends the Foodie's Hub AI assistant by implementing **Retrieval-Augmented Generation (RAG)** and **short-term conversational memory**.
+Day 5 focuses on improving AI agents by giving them the ability to retrieve relevant information from a knowledge base and remember previous conversations.
 
-The assistant uses ChromaDB to retrieve relevant restaurant information and LangGraph memory to maintain separate conversations for different customers.
+Instead of depending only on the LLM's existing knowledge, we can store our own information and retrieve it whenever the user asks a question.
 
-It supports customer queries in English and Telugu, provides menu information, handles takeaway orders and records successfully placed orders in Google Sheets.
+## Topics Covered
 
-## Technologies Used
+### 1. ChromaDB
+- Introduction to ChromaDB, a vector database.
+- Creating a ChromaDB client and collection.
+- Storing documents in a collection.
+- Using `upsert()` to insert or update documents.
+- Retrieving relevant documents using `query()`.
 
-- Python
-- Google Colab
-- LangChain
-- LangChain Groq
-- Groq LLM (`openai/gpt-oss-20b`)
-- ChromaDB
-- LangGraph
-- Pydantic
-- Google Sheets
-- gspread
+### 2. Embeddings
+- Understanding what embeddings are.
+- Converting text into numerical vectors.
+- Understanding how embedding models represent the meaning of text.
+- Learning how similar meanings produce nearby vectors.
+- Understanding how embeddings help in semantic search.
 
-## Business Details – Foodie's Hub
+### 3. Semantic Search
+- Searching based on meaning instead of exact keywords.
+- Converting user queries into embeddings.
+- Comparing query embeddings with stored document embeddings.
+- Retrieving the most relevant information from ChromaDB.
 
-Foodie's Hub is a South Indian restaurant.
+### 4. RAG (Retrieval-Augmented Generation)
+- Understanding the concept of RAG.
+- Retrieving relevant information from a knowledge base.
+- Providing retrieved information as context to the LLM.
+- Generating answers using the retrieved information.
+- Building a chatbot that answers questions using custom FAQs.
 
-### Official Menu
+### 5. Creating Tools with ChromaDB
+- Converting the FAQ search function into an AI tool using `@tool`.
+- Allowing the agent to call the FAQ search tool.
+- Using retrieved information to answer customer questions.
 
-| Menu Item | Price |
-|---|---:|
-| Chicken Biryani | ₹220 |
-| Veg Biryani | ₹160 |
-| Paneer Butter Masala | ₹180 |
-| Fried Rice | ₹140 |
-| Butter Naan | ₹40 |
+### 6. Agent Memory
+- Understanding why AI agents need memory.
+- Using `InMemorySaver` for conversation checkpoints.
+- Understanding `thread_id`.
+- Maintaining conversation history across multiple messages.
+- Continuing conversations without losing previous context.
 
-**Ordering Policy:** Takeaway pickup only.
+## Workflow
 
-## Features Implemented
+1. Store FAQ documents in ChromaDB.
+2. Convert documents into numerical embeddings.
+3. Receive a user query.
+4. Generate an embedding for the query.
+5. Search for similar documents in ChromaDB.
+6. Retrieve the relevant FAQ information.
+7. Pass the retrieved information to the LLM.
+8. Generate a response based on the retrieved information.
+9. Maintain conversation history using agent memory.
 
-### 1. Business Knowledge Base
+## Key Learnings
 
-Created a knowledge base containing 15 business facts, including:
-
-- Restaurant information
-- Complete menu and prices
-- Takeaway policy
-- Ordering procedure
-- Order total calculation
-- Google Sheets order recording
-- Supported languages
-- Opening hours and payment information limitations
-- Stock information limitations
-
-### 2. ChromaDB Integration
-
-- Created a ChromaDB collection named `foodies_hub_faq`.
-- Stored 15 business facts as individual documents.
-- Implemented semantic search to retrieve relevant information.
-- Tested retrieval using customer questions.
-
-### 3. Search FAQ Tool
-
-Created a LangChain tool named `search_faq`.
-
-It retrieves relevant restaurant information from ChromaDB based on customer questions.
-
-### 4. Short-Term Conversation Memory
-
-Implemented conversation memory using LangGraph's `InMemorySaver`.
-
-Features:
-- Remembers previous customer messages.
-- Understands follow-up questions.
-- Maintains separate conversations using unique thread IDs.
-- Prevents information from being mixed between customers.
-
-### 5. Complete AI Agent
-
-Integrated four tools into the Foodie's Hub AI agent:
-
-1. `get_price` – Retrieves menu item prices.
-2. `is_available` – Checks whether an item exists on the official menu.
-3. `log_order` – Validates and records customer orders.
-4. `search_faq` – Retrieves business information from ChromaDB.
-
-### 6. Google Sheets Integration
-
-Connected the AI agent to Google Sheets to record takeaway orders.
-
-The order records contain:
-
-- Customer Name
-- Item
-- Quantity
-- Pickup Date
-- Total Amount
-
-### 7. Multilingual Support
-
-The assistant supports:
-- English customer queries and responses.
-- Telugu customer queries and responses.
-
-### 8. Error and Unknown Information Handling
-
-- Avoids inventing menu items and prices.
-- Does not claim real-time kitchen stock information.
-- Handles questions about unspecified business policies.
-- Collects required order details before attempting to save an order.
-
-## Testing and Results
-
-The following tests were successfully completed:
-
-| Test Case | Result |
-|---|---|
-| ChromaDB knowledge base creation | PASS |
-| Semantic search | PASS |
-| Search FAQ tool | PASS |
-| Conversation memory | PASS |
-| RAG policy retrieval | PASS |
-| Unknown question handling | PASS |
-| Multiple customer memory isolation | PASS |
-| Telugu language support | PASS |
-| Order placement | PASS |
-| Google Sheets integration | PASS |
-
-**Overall Test Result: 10/10 – 100%**
-
-### Sample Order Test
-
-Customer: Rahul
-
-- Item: Veg Biryani
-- Quantity: 2
-- Pickup Date: 30 November 2026
-- Total: ₹320
-
-The order was successfully saved and verified in Google Sheets.
-
-## Project Structure
-
-```text
-Day-5/
-│
-├── task5.ipynb
-└── README.md
-```
+- ChromaDB stores and retrieves vector embeddings.
+- Embeddings help computers compare the meaning of text.
+- Semantic search can find relevant information even when the user's wording is different.
+- RAG connects external knowledge with LLM responses.
+- Tools allow agents to access stored information.
+- `InMemorySaver` helps preserve conversation state.
+- `thread_id` identifies a conversation thread.
 
 ## Conclusion
 
-Successfully developed an AI-powered restaurant assistant with RAG-based knowledge retrieval and short-term conversational memory.
+Day 5 helped me understand how to build smarter AI agents using vector databases, embeddings, semantic search, and RAG. I also learned how to give agents conversational memory using checkpoints and thread IDs.
 
-The project demonstrates how an AI agent can retrieve business information, maintain customer-specific conversations, support multiple languages and manage takeaway orders through Google Sheets.
+These concepts help build AI assistants that can retrieve custom knowledge and maintain context across conversations.
 
-This implementation extends the previous Foodie's Hub chatbot into a more context-aware and knowledge-driven AI assistant.
+**Next Step:** Explore workflow orchestration and conditional routing using LangGraph.
+
+#AgenticAI #Python #ChromaDB #RAG #Embeddings #VectorDatabase #LangChain #LangGraph #LearningJourney
